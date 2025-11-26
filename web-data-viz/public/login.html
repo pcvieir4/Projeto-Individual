@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login | Star Wars</title>
+    <link rel="stylesheet" href="css/login.css" />
+  </head>
+
+  <body>
+    <div class="container-auth">
+      <!-- LADO YODA -->
+      <div
+        class="image-side"
+        style="
+          background-image: url('assets/imgs/In\ their\ final\ duel\ (Obi-Wan\ Kenobi\ series)….jpeg');
+        "
+      ></div>
+
+      <!-- FORMULÁRIO -->
+      <div class="form-side">
+        <h1>LOGIN</h1>
+
+        <form>
+          <input type="text" id="email" placeholder="Email" />
+          <input type="password" id="senha" placeholder="Senha" />
+
+          <p>Não tem conta? <a href="cadastro.html">Cadastre-se</a></p>
+
+          <button type="button" onclick="entrar()">Entrar</button>
+
+          <p id="erroLogin" class="erro"></p>
+        </form>
+      </div>
+    </div>
+
+    <script>
+      function entrar() {
+        var emailVar = email.value;
+        var senhaVar = senha.value;
+
+        if (emailVar == "" || senhaVar == "") {
+          alert("(Mensagem de erro para todos os campos em branco)");
+          return false;
+        }
+        console.log("FORM LOGIN: ", emailVar);
+        console.log("FORM SENHA: ", senhaVar);
+
+        fetch("/usuarios/autenticar", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            emailServer: emailVar,
+            senhaServer: senhaVar,
+          }),
+        })
+          .then(function (resposta) {
+            console.log("Resposta bruta:", resposta);
+
+            if (resposta.ok) {
+              resposta.json().then((json) => {
+                sessionStorage.EMAIL_USUARIO= json.email
+                sessionStorage.ID_USUARIO= json.id
+                sessionStorage.NOME_USUARIO= json.nome
+                console.log("JSON:", json);
+               window.location.href= 'quiz.html'
+              });
+            } else {
+              console.log("Erro no login:", resposta.status);
+            }
+          })
+          .catch((erro) => console.log("Erro no fetch:", erro));
+
+        return false;
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,568 @@
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@font-face {
+  font-family: "Star";
+  src: url("../assets/font/Starjedi.ttf") format("truetype");
+}
+
+body {
+  margin: 0;
+  background-color: #000;
+  color: white;
+  font-family: "Star";
+  overflow-x: hidden;
+}
+
+/* NAVBAR */
+.navbar {
+  width: 100%;
+  padding: 15px 0;
+  background: rgba(0, 0, 0, 0.9);
+  position: fixed;
+  top: 0;
+  z-index: 10;
+  backdrop-filter: blur(6px);
+}
+
+/* Layout principal da navbar */
+.container_nav {
+  width: 90%;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* --- CENTRALIZAR O MENU ---*/
+.menu-central {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 30px;
+}
+
+nav ul li a {
+  text-decoration: none;
+  color: #ffe81f;
+  font-size: 16px;
+  font-family: "Star";
+  position: relative;
+}
+
+nav ul li a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0;
+  height: 2px;
+  background: #0195ff;
+  transition: 0.4s;
+ 
+}
+
+nav ul li a:hover::after,
+nav ul li.active a::after {
+  width: 100%;
+}
+
+/* BOTÃO ENTRAR */
+.button {
+  background: transparent;
+  border: 1.5px solid #ffe81f;
+  color: #ffe81f;
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-family: "Star";
+  font-size: 12px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+ 
+}
+
+.button::before {
+  content: "";
+  position: absolute;
+  left: -120%;
+  top: 0;
+  width: 100%;
+  height: 100%;
+ 
+}
+
+.button:hover::before {
+  left: 120%;
+}
+
+.button:hover {
+  background: #ffe81f;
+  color: #000;
+  
+}
+
+.inicio {
+  width: 100%;
+  min-height: calc(100vh - 120px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding-top: 70px;
+  text-align: center;
+}
+
+.logo img {
+  width: 420px;
+  max-width: 90vw;
+}
+
+.intro-text {
+  margin-top: 20px;
+  color: #ffe81f;
+}
+
+.intro-text h1 {
+  font-size: 32px;
+  letter-spacing: 0.3rem;
+  margin-bottom: 8px;
+}
+
+.intro-text p {
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+.intro-text button {
+  margin-top: 10px;
+  background: transparent;
+  border: 1.5px solid #ffe81f;
+  color: #ffe81f;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.3s ease;
+  font-family: "Star";
+  font-size: 12px;
+}
+
+.intro-text button:hover {
+  background: #ffe81f;
+  color: #000;
+}
+
+.sobre-starwars {
+  width: 80%;
+  margin: 0 auto;
+  padding: 80px 0;
+  text-align: justify;
+}
+
+.sobre-starwars h2 {
+  text-align: center;
+  font-size: 36px;
+  color: #ffe81f;
+  letter-spacing: 2px;
+}
+
+.sobre-conteudo {
+  display: flex;
+  gap: 40px;
+  margin-top: 40px;
+  align-items: center;
+}
+
+.texto-sobre {
+  width: 50%;
+  font-size: 20px;
+  color: #e8e8e8;
+  line-height: 1.8;
+  font-family: Arial, sans-serif;
+}
+
+#slider {
+  width: 50%;
+}
+
+.slide {
+  display: none;
+}
+
+.slide.active {
+  display: block;
+}
+
+.slide h1 {
+  font-size: 22px;
+  margin-bottom: 10px;
+  color: #ffe81f;
+}
+
+.slide img {
+  width: 100%;
+  height: 420px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.linha-tempo-horizontal {
+  width: 90%;
+  margin: 80px auto;
+  text-align: center;
+}
+
+.linha-tempo-horizontal h2 {
+  font-size: 36px;
+  color: #ffe81f;
+  margin-bottom: 40px;
+}
+
+.timeline-horizontal-container {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0 40px 0;
+  gap: 30px;
+}
+
+.timeline-horizontal-item {
+  width: 23%;
+}
+
+.timeline-horizontal-item .timeline-img {
+  width: 100%;
+  height: 360px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 2px solid #ffe81f;
+  margin-bottom: 10px;
+}
+
+.timeline-horizontal-item h3 {
+  font-size: 20px;
+  margin-bottom: 5px;
+}
+
+.timeline-horizontal-item p {
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  color: #e8e8e8;
+  line-height: 1.6;
+}
+
+.licoes {
+  padding: 80px 0;
+  text-align: center;
+  background: rgba(0, 0, 0, 0.9);
+}
+
+.licoes h2 {
+  font-size: 36px;
+  margin-bottom: 20px;
+  text-shadow: 0 0 12px #000000;
+  color: #ff1a1a;
+}
+
+.vader-button {
+  margin-bottom: 30px;
+  background: transparent;
+  border: 1.5px solid #ff1a1a;
+  color: #ff1a1a;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: auto;
+  font-family: "Star";
+  font-size: 12px;
+  transition: 0.3s;
+}
+
+.vader-button:hover {
+  background: #ff1a1a;
+  color: #000;
+}
+
+.container_licoes {
+  width: 85%;
+  margin: 0 auto;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 25px;
+}
+
+.card-frase {
+  background: rgba(255, 0, 0, 0.07);
+  border: 2px solid #ff1a1a;
+  border-radius: 10px;
+  padding: 20px;
+  transition: 0.3s;
+}
+
+.card-frase:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 0 18px #ffffff;
+}
+
+.card-frase h3 {
+  font-size: 20px;
+  color: #ff1a1a;
+}
+
+.card-frase p {
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  color: #eee;
+  line-height: 1.6;
+}
+
+.galeria {
+  padding: 80px 0;
+  width: 85%;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.galeria h2 {
+  font-size: 36px;
+  color: #ffe81f;
+  margin-bottom: 40px;
+}
+
+.galeria-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+  gap: 20px;
+}
+
+.galeria-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+  border: 2px solid #ffe81f;
+}
+
+.galeria-item img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  transition: 0.4s;
+}
+
+.galeria-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  opacity: 0;
+  transition: 0.3s;
+}
+
+.galeria-overlay span {
+  color: #ffe81f;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+.galeria-item:hover img {
+  transform: scale(1.08);
+}
+
+.galeria-item:hover .galeria-overlay {
+  opacity: 0;
+}
+
+.sabre-container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin: 40px 0 30px 0;
+}
+
+
+.sabre-cabo-central {
+  width: 40px;
+  height: 20px;
+  background: linear-gradient(#333, #999);
+  border-radius: 5px;
+  margin-left: 8px;
+}
+
+.footer {
+  background: #000;
+  padding: 60px 0 20px 0;
+  color: #ff1a1a;
+  font-family: "Star";
+  border-top: 2px solid #ff1a1a;
+  box-shadow: 0 -5px 25px #ff1a1a33;
+}
+
+.footer-container {
+  width: 85%;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 40px;
+}
+
+.footer-col {
+  width: 30%;
+  min-width: 240px;
+}
+
+.footer-col h3 {
+  font-size: 22px;
+  margin-bottom: 15px;
+  color: #ff1a1a;
+  text-shadow: 0 0 10px #ff1a1a;
+}
+
+.footer-col p {
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  color: #eee;
+  line-height: 1.6;
+}
+
+.footer-col ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-col ul li {
+  margin-bottom: 8px;
+}
+
+.footer-col ul li a {
+  text-decoration: none;
+  color: #eee;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+.footer-col ul li a:hover {
+  color: #ff1a1a;
+  text-shadow: 0 0 10px #ff1a1a;
+}
+
+.footer-bottom {
+  margin-top: 30px;
+  text-align: center;
+  border-top: 1px solid #ff1a1a44;
+  padding-top: 12px;
+}
+
+.footer-bottom p {
+  font-size: 16px;
+  color: #ffffff;
+}
+
+.back-to-top {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1.5px solid #ffe81f;
+  background: rgba(0, 0, 0, 0.8);
+  color: #ffe81f;
+  cursor: pointer;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  font-family: Arial, sans-serif;
+  z-index: 20;
+  transition: 0.3s;
+}
+
+.back-to-top:hover {
+  background: #ffe81f;
+  color: #000;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+
+@media (max-width: 900px) {
+  .container_nav {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  nav ul {
+    gap: 16px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .sobre-conteudo {
+    flex-direction: column;
+  }
+
+  #slider,
+  .texto-sobre {
+    width: 100%;
+  }
+
+  .timeline-horizontal-container {
+    flex-direction: column;
+  }
+
+  .timeline-horizontal-item {
+    width: 100%;
+  }
+
+  .logo img {
+    width: 260px;
+  }
+}
+
+@media (max-width: 600px) {
+  .linha-tempo-horizontal,
+  .sobre-starwars,
+  .galeria,
+  .container_nav {
+    width: 90%;
+  }
+
+  .intro-text h1 {
+    font-size: 22px;
+    letter-spacing: 0.1rem;
+  }
+
+  .crawl {
+    height: 90px;
+  }
+
+  .crawl p {
+    font-size: 14px;
+  }
+}

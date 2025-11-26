@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="css/dashboards.css" />
+    <title>Dashboard</title>
+  </head>
+
+  <body>
+    <div class="container">
+      <!-- MENU LATERAL -->
+      <div class="lateral-menu">
+        <div class="nav_logo">
+          <a href="index.html">
+            <img src="assets/icon/logo.png" class="logo" />
+          </a>
+        </div>
+
+        <ul class="menu-items">
+          <li>
+            <a href="dashboard.html">
+              <img src="assets/icon/dashboard.svg" />
+              <p>Dashboard</p>
+            </a>
+          </li>
+          <li>
+            <a href="quiz.html">
+              <img src="assets/icon/personagens.svg" />
+              <p>Quiz</p>
+            </a>
+          </li>
+          <li>
+            <a href="index.html">
+              <img src="assets/icon/planetas.svg" />
+              <p>Sair</p>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- CONTEÚDO PRINCIPAL -->
+      <main class="content">
+        <!-- LINHA DE CARDS -->
+        <div class="cards-header">
+          <div class="card card-small">
+            <div class="card-content">
+              <div class="kpi-card">
+                <h3>Pontuação</h3>
+                <p id="kpi_pontuacao">0</p>
+              </div>
+              <img src="assets/icon/personagens-black.svg" />
+            </div>
+          </div>
+
+          <div class="card card-small">
+            <div class="card-content">
+              <div class="kpi-card">
+                <h3>Questões certas</h3>
+                <p id="kpi_acertos">0</p>
+              </div>
+              <img src="assets/icon/luas-black.svg" />
+            </div>
+          </div>
+
+          <div class="card card-small">
+            <div class="card-content">
+              <div class="kpi-card">
+                <h3>Questões erradas</h3>
+                <p id="kpi_erros">0</p>
+              </div>
+              <img src="assets/icon/planetas-black.svg" />
+            </div>
+          </div>
+
+          <div class="card card-small">
+            <div class="card-content">
+              <div class="kpi-card">
+                <h3>Tentativas</h3>
+                <p id="kpi_tentativas">0</p>
+              </div>
+              <img src="assets/icon/nave-black.svg" />
+            </div>
+          </div>
+        </div>
+
+        <!-- GRÁFICO + RANKING - LADO A LADO -->
+        <div class="linha-conteudo">
+          <!-- CARD DO GRÁFICO -->
+          <div class="radar-card">
+            <canvas id="graficoQuiz"></canvas>
+          </div>
+        <!-- Scripts -->
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+        <script src="js/dahs.js"></script>
+      </main>
+    </div>
+  </body>
+</html>

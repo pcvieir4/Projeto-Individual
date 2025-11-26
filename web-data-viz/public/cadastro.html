@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cadastro | Star Wars</title>
+    <link rel="stylesheet" href="css/login.css" />
+  </head>
+
+  <body>
+    <div class="container-auth">
+      <!-- LADO DARTH VADER -->
+      <div
+        class="image-side"
+        style="background-image: url(assets/imgs/ᝰ_ᐟ\ \ 𝐃𝐀𝐑𝐓𝐇\ 𝐕𝐀𝐃𝐄𝐑\ &\ \ 𝐎𝐁𝐈\ 𝐖𝐀𝐍\ 𝐊𝐄𝐍𝐎𝐁𝐈\ \ .ᐟᝰ_)"
+      ></div>
+
+      <!-- FORMULÁRIO -->
+      <div class="form-side">
+        <h1>CADASTRO</h1>
+
+        <form>
+          <input type="text" id="nome_input" placeholder="Nome completo" />
+          <input type="email" id="email_input" placeholder="Email" />
+          <input type="password" id="senha_input" placeholder="Senha" />
+          <input
+            type="password"
+            id="confirmacao_senha_input"
+            placeholder="Confirmar senha"
+          />
+
+          <p>Já tem conta? <a href="login.html">Faça login</a></p>
+
+          <button type="button" onclick="cadastrar()">Cadastrar</button>
+
+          <p id="erroCadastro" class="erro"></p>
+        </form>
+      </div>
+    </div>
+    <script>
+      function cadastrar() {
+        //Recupere o valor da nova input pelo nome do id
+        // Agora vá para o método fetch logo abaixo
+        var nomeVar = nome_input.value;
+        var emailVar = email_input.value;
+        var senhaVar = senha_input.value;
+        var confirmacaoSenhaVar = confirmacao_senha_input.value;
+
+        // Verificando se há algum campo em branco
+        if (
+          nomeVar == "" ||
+          emailVar == "" ||
+          senhaVar == "" ||
+          confirmacaoSenhaVar == ""
+        ) {
+          alert("(Mensagem de erro para todos os campos em branco)");
+          return;
+        }
+        // Enviando o valor da nova input
+        fetch("/usuarios/cadastrar", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            // Agora vá para o arquivo routes/usuario.js
+            nomeServer: nomeVar,
+            emailServer: emailVar,
+            senhaServer: senhaVar,
+          }),
+        })
+          .then(function (resposta) {
+            console.log("resposta: ", resposta);
+
+            if (resposta.ok) {
+              alert("Cadastro realizado com sucesso!");
+              Window.location = "login.html";
+            } else {
+              throw "Houve um erro ao tentar realizar o cadastro!";
+            }
+          })
+          .catch(function (resposta) {
+            console.log(`Erro: ${resposta}`);
+          });
+
+        return false;
+      }
+    </script>
+  </body>
+</html>
