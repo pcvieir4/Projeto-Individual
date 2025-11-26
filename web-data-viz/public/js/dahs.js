@@ -108,7 +108,7 @@ function atualizarKPIs(registro) {
   const erros = Number(registro.questaoErrada) || 0;
 
   const pontuacao = acertos * 10;
-  const tentativas = acertos + erros;
+  const tentativas = registro.idTentativa;
 
   document.getElementById("kpi_pontuacao").innerText = pontuacao;
   document.getElementById("kpi_acertos").innerText = acertos;

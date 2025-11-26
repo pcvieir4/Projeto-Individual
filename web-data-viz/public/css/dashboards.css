@@ -8,6 +8,13 @@ ul {
   list-style: none;
 }
 
+h3 {
+  color: #ffbf00;
+  font-family:'Bold', sans-serif
+}
+
+
+
 .container {
   display: flex;
   width: 100%;

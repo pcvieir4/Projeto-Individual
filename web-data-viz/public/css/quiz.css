@@ -3,7 +3,7 @@
 /* --------------------------------------------- */
 
 :root {
-    --primary: #ffbf00;        /* Amarelo Jedi */
+    --primary: #ffbf00;        
     --primary-dark: #d49a00;
     --primary-glow: rgba(255,191,0,0.35);
 
@@ -100,7 +100,7 @@ body {
 }
 
 
-/*                    TÍTULOS                    */
+/*TÍTULOS*/
 
 
 h1 {
@@ -118,9 +118,9 @@ h1 {
     margin-bottom: 20px;
 }
 
-/* --------------------------------------------- */
-/*                  PAINÉIS FIXOS                */
-/* --------------------------------------------- */
+
+/*PAINÉIS FIXOS*/
+
 
 .flex-colunar {
     display: flex;
@@ -145,7 +145,7 @@ h1 {
 }
 
 
-/*                    BOTÕES                     */
+/*BOTÕES*/
 
 
 button {
@@ -194,9 +194,9 @@ button {
     background: rgba(255,255,255,0.08);
 }
 
-/* --------------------------------------------- */
-/*                  PERGUNTAS / OPÇÕES           */
-/* --------------------------------------------- */
+
+/*PERGUNTAS / OPÇÕES*/
+
 
 #opcoes span {
     margin: 8px 0;
@@ -237,9 +237,9 @@ button {
     box-shadow: 0 0 12px rgba(255,211,92,0.3);
 }
 
-/* --------------------------------------------- */
-/*                  TEXTO FINAL                  */
-/* --------------------------------------------- */
+
+/*TEXTO FINAL*/
+
 
 #msgFinal {
     margin-top: 10px;
